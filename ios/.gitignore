@@ -1,0 +1,65 @@
+.dart_tool/
+build/
+.idea/
+.vscode/
+android/app/.cxx/
+**/.cxx/
+*.cxx/
+./pubspec.lock
+
+# Flutter Version Management (FVM)
+.fvm/
+.fvm/flutter_sdk/
+.fvm/versions/
+.fvm/settings.json
+.flutter_tool/
+
+# Android Gradle
+android/.gradle/**
+android/**/.gradle/
+.gradle/**
+
+# --- iOS build artifacts ---
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/Flutter/App.framework
+ios/Flutter/engine/
+ios/Flutter/ephemeral/
+
+# Pod build artifacts
+ios/Pods/
+ios/Podfile.lock
+ios/.symlinks/
+ios/Flutter/Generated.xcconfig
+ios/Flutter/GeneratedPluginRegistrant.*
+
+# Xcode user-specific files
+ios/Runner.xcodeproj/project.xcworkspace/
+ios/Runner.xcodeproj/xcuserdata/
+ios/Runner.xcworkspace/xcuserdata/
+ios/Runner.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings
+ios/Runner.xcodeproj/xcshareddata/WorkspaceSettings.xcsettings
+
+# Derived Data
+ios/DerivedData/
+DerivedData/
+
+# Xcode build settings & logs
+ios/build/
+ios/Runner.build/
+*.xcuserstate
+*.xcodeproj/*.xcworkspace/xcuserdata/
+
+# --- macOS Junk (The .DS_Store files) ---
+.DS_Store
+**/.DS_Store
+
+# --- Flutter/Android Generated Junk ---
+.flutter-plugins
+.flutter-plugins-dependencies
+android/local.properties
+ios/.generated/
+
+# --- OPTIONAL (Read below) ---
+# It is standard practice to COMMIT these, but if you truly want to ignore them:
+pubspec.lock
