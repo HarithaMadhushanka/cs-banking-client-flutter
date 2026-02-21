@@ -77,4 +77,46 @@ class Api {
       return {'message': res.body.isEmpty ? 'Empty response' : res.body};
     }
   }
+
+  static Future<Map<String, dynamic>> fetchAdminFmsLogs({
+    required String token,
+    int page = 1,
+    int perPage = 10,
+  }) async {
+    final uri = _u(
+      '/api/auth/admin/fms/logs',
+    ).replace(queryParameters: {'page': '$page', 'per_page': '$perPage'});
+
+    final res = await http.get(
+      uri,
+      headers: {'Accept': 'application/json', 'Authorization': 'Bearer $token'},
+    );
+
+    final body = _decodeJson(res);
+    body['_status'] = res.statusCode;
+    return body;
+  }
+
+  static Future<Map<String, dynamic>> fetchAdminUserDevices({
+    required String token,
+    int page = 1,
+    int perPage = 10,
+    int? userId,
+    String? deviceId,
+  }) async {
+    final qp = <String, String>{'page': '$page', 'per_page': '$perPage'};
+    if (userId != null) qp['user_id'] = '$userId';
+    if (deviceId != null && deviceId.isNotEmpty) qp['device_id'] = deviceId;
+
+    final uri = _u('/api/auth/admin/fms/devices').replace(queryParameters: qp);
+
+    final res = await http.get(
+      uri,
+      headers: {'Accept': 'application/json', 'Authorization': 'Bearer $token'},
+    );
+
+    final body = _decodeJson(res);
+    body['_status'] = res.statusCode;
+    return body;
+  }
 }

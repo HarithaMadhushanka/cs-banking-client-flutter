@@ -52,6 +52,8 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
       body: GoogleMap(
         initialCameraPosition: CameraPosition(target: widget.initial, zoom: 12),
         onMapCreated: (c) => _controller = c,
+        zoomGesturesEnabled: true,
+
         markers: _markers,
         onTap: (latLng) {
           setState(() => _picked = latLng);

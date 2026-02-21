@@ -1,3 +1,4 @@
+import 'package:banking_client_flutter/ui/block_dialog.dart';
 import 'package:banking_client_flutter/ui/map_picker_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -51,6 +52,24 @@ class _LoginScreenState extends State<LoginScreen> {
 
       final status = res['_status'] as int? ?? 0;
 
+      final decision = (res['decision'] ?? '').toString().toUpperCase();
+
+      if (status == 403 && decision == 'BLOCK') {
+        final message =
+            res['message']?.toString() ?? 'Login blocked by risk policy';
+        final correlationId = res['correlation_id']?.toString() ?? '-';
+        final expiresIn = (res['expires_in'] is num)
+            ? (res['expires_in'] as num).toDouble()
+            : null;
+
+        await showLoginBlockedDialog(
+          context,
+          message: message,
+          correlationId: correlationId,
+          expiresInSeconds: expiresIn,
+        );
+        return;
+      }
       if (status >= 400) {
         showSnack(context, res['message']?.toString() ?? 'Login failed');
         return;
@@ -141,7 +160,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      'Tokens are opaque at the edge. JWT stays internal.',
+                      'Login',
                       style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w700,
@@ -185,16 +204,16 @@ class _LoginScreenState extends State<LoginScreen> {
                 labelText: 'Device ID (for new-device step-up demo)',
               ),
             ),
-            const SizedBox(height: 16),
 
-            Row(
-              children: const [
-                SoftPill(icon: Icons.speed_rounded, text: 'Rate limited'),
-                SizedBox(width: 10),
-                SoftPill(icon: Icons.receipt_long_rounded, text: 'Audit logs'),
-              ],
-            ),
-
+            // const SizedBox(height: 16),
+            //
+            // Row(
+            //   children: const [
+            //     SoftPill(icon: Icons.speed_rounded, text: 'Rate limited'),
+            //     SizedBox(width: 10),
+            //     SoftPill(icon: Icons.receipt_long_rounded, text: 'Audit logs'),
+            //   ],
+            // ),
             const SizedBox(height: 16),
 
             Row(
